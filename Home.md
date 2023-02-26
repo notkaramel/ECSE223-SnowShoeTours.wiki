@@ -11,5 +11,47 @@ Welcome to the ecse223-project-group-7 wiki!
 | Angela Zhu | 260982612 |
 | Jennifer Tram Su | 260923530 |
 
-The UML class diagram is presented below:
+Our proposed UML class diagram for the SnowShoeTour application is presented below:
 
+![Screenshot_8](https://user-images.githubusercontent.com/59851267/221386762-3103497a-6924-44da-a10d-b7b7721faaef.png)
+
+### Constraints
+
+All participants of a tour that requested a lodge stay at the same lodge.
+
+    for each Tour:
+        (select p in tour.participants such that p.registration.lodgeRented).equals(tour.lodge.participants)
+
+All end dates/weeks are after all start dates/weeks.
+
+    for each Participant:
+        startWeek.number < endWeek.number
+
+    for each Season:
+        startDate.before(endDate)
+
+Account name is equal to email address.
+
+    for each Person:
+        accountName = email
+
+All gear in a combo should be unique.
+
+    for each Combo:
+        ∀ g1, g2 in gears it is true that (g1 <> g2) implies (g1.GearType <> g2.GearType)
+
+A guide can only be on one tour at a time.
+
+    for each Guide:
+        ∀ tours t1, t2 in tours it is true that (t1 <> t2) implies sizeof(set(t1.weeks) ⋂ set (t2.weeks)) == 0)
+
+Participant amount of time between startWeek and endWeek should be longer than numberOfWeeks (given that startWeek and endWeek will be ints)
+
+    for each Participant:
+        numOfWeeks <= startWeek.number - endWeek.number
+
+The tour a participant registers for is within their availabilities.
+
+    for each Participant:
+        ∀ tour.weeks.number >= startWeek.number
+        ∀ tour.weeks.number <= endWeek.number
