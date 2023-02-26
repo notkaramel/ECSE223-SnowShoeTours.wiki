@@ -1,6 +1,5 @@
 Welcome to the ecse223-project-group-7 wiki!
 
-# Deliverable 1: Class Diagram
 ## Group Members
 | Name      | McGill ID |
 |-----------|-----------|
@@ -11,11 +10,14 @@ Welcome to the ecse223-project-group-7 wiki!
 | Angela Zhu | 260982612 |
 | Jennifer Tram Su | 260923530 |
 
+# Deliverable 1: Class Diagram
+## UML Class Diagram
+
 Our proposed UML class diagram for the SnowShoeTour application is presented below:
 
 ![Screenshot_8](https://user-images.githubusercontent.com/59851267/221386762-3103497a-6924-44da-a10d-b7b7721faaef.png)
 
-### Constraints
+## Constraints
 
 All participants of a tour that requested a lodge stay at the same lodge.
 
