@@ -66,11 +66,16 @@ Our propose UML State Machine for the SnowShoeTour application is presented belo
 
 ## State Transitions
 ### NotAssigned
+
+In the `NotAssigned` State, a participant adds their availability and personal information.
+
 **t1**
 
     assign(Tour aTour)[isGuideAvailable(aTour)] 
         /{doAssign(aTour);
         } -> Assigned;
+
+If a guide is available for any of the tours that are within the participant's availability, the `isGuideAvailable` boolean evaluates to `True`. The participant is then assigned the tour that is the earliest in their availabilities, and the participant continues to the `Assigned` State.
 
 **t2**
 
