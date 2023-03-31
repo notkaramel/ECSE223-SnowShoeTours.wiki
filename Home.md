@@ -57,3 +57,6 @@ The tour a participant registers for is within their availabilities.
     for each Participant:
         ∀ tour.weeks.number >= startWeek.number
         ∀ tour.weeks.number <= endWeek.number
+
+# Deliverable 3: State Machine Specifications and Implementation
+## UML State Machine Diagram
