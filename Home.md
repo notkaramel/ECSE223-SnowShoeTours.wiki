@@ -99,13 +99,19 @@ If a participant cancels at the `NotAssigned` State, the `refundPercentage` is s
         /{ doRefund(0);
         } -> Cancelled;
 
+`TODO: ADD COMMENT`
+
 **t5**
 
     start() -> NotAssigned;
 
+If `start()` is called when the participant is in the `NotAssigned` State, the participant remains at the `NotAssigned` State because no tour has been assigned.
+
 **t6**
 
     pay() -> NotAssigned;
+
+If `pay()` is called when the participant is in the `NotAssigned` State, the participant remains at the `NotAssigned` State because no tour has been assigned.
 
 ### Assigned
 **t7**
