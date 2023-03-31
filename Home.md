@@ -66,8 +66,28 @@ Our propose UML State Machine for the SnowShoeTour application is presented belo
 
 ## State Transitions
 ### NotAssigned
+**t1**
+**t2**
+**t3**
+**t4**
+**t5**
+**t6**
 ### Assigned
+**t7**
+**t8**
+**t9**
 ### Paid
+**t10**
+**t11**
+**t12**
+**t13**
 ### Started
+**t14**
+**t15**
+**t16**
+**t17**
 ### Finished
+**t18**
+**t19**
 ### Cancelled
+**t20**
