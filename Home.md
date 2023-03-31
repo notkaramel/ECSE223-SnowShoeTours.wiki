@@ -120,15 +120,22 @@ If `pay()` is called when the participant is in the `NotAssigned` State, the par
         /{ rejectPayment();
         } -> Assigned;
 
+If a participant's payment authentication code is not valid or null, the `hasAuthCode` boolean evaluates to `False`. The participant remains at the `Assigned` State.
+
 **t8**
 
     pay()[hasAuthCode()] -> Paid;
+
+`TODO: what is the point of reject payment?`
+If a participant's payment authentication code is valid, the `hasAuthCode` boolean evaluates to `True`. The participant continues to the `Paid` State.
 
 **t9**
 
     start() 
         /{ doRefund(0); 
         } -> Cancelled;
+
+If a participant cancels at the `Assigned` State, the `refundPercentage` is set to 0 because no payment was made. The participant continues to the `Cancelled` State.
 
 ### Paid
 **t10**
