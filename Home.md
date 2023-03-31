@@ -71,3 +71,8 @@ Our propose UML State Machine for the SnowShoeTour application is presented belo
       `NotAssigned {`
       `assign(Tour aTour)[isGuideAvailable(aTour)] /{doAssign(aTour);}`
         `-> Assigned;`
+
+
+
+    for each Tour:
+        (select p in tour.participants such that p.registration.lodgeRented).equals(tour.lodge.participants)
