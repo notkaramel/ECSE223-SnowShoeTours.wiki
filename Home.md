@@ -139,6 +139,8 @@ If a participant cancels at the `NotAssigned` State, the `refundPercentage` is s
         /{ doRefund(50);
         } -> Cancelled;
 
+If a participant cancels at the `Paid` State, the `refundPercentage` is set to 50 because payment was made but the tour had not started. The participant continues to the `Cancelled` State.
+
 **t13**
 
     pay() -> Paid;
@@ -153,6 +155,8 @@ If a participant cancels at the `NotAssigned` State, the `refundPercentage` is s
     cancel() 
         /{doRefund(10);}
         -> Cancelled;
+
+If a participant cancels at the `Started` State, the `refundPercentage` is set to 10 because payment was made and the tour had started. The participant continues to the `Cancelled` State.
 
 **t16**
 
