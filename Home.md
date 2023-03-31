@@ -61,4 +61,7 @@ The tour a participant registers for is within their availabilities.
 # Deliverable 3: State Machine Specifications and Implementation
 ## UML State Machine Diagram
 Our proposed UML State Machine for the SnowShoeTour application is presented below:
+
 <img width="1467" alt="Screenshot 2023-03-31 at 4 16 56 PM" src="https://user-images.githubusercontent.com/125671209/229221291-d34dc539-b0e0-4d2c-bd9c-d6f81282e0d1.png">
+
+###testing
