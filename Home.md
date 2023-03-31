@@ -75,7 +75,7 @@ In the `NotAssigned` State, a participant adds their availability and personal i
         /{doAssign(aTour);
         } -> Assigned;
 
-If a guide is available for any of the tours that are within the participant's availability, the `isGuideAvailable` boolean evaluates to `True`. The participant is then assigned the tour that is the earliest in their availabilities, and the participant continues to the `Assigned` State.
+If a guide is available for a tour within the participant's availability, the `isGuideAvailable` boolean evaluates to `True`. The participant is then assigned the tour that is the earliest in their availability, and the participant continues to the `Assigned` State.
 
 **t2**
 
@@ -83,11 +83,15 @@ If a guide is available for any of the tours that are within the participant's a
         /{rejectAssign();
         } -> NotAssigned;
 
+If a guide is not available for a tour within the participant's availability, the `isGuideAvailable` boolean evaluates to `False`. The participant remains at the `NotAssigned` State.
+
 **t3**
 
     cancel() 
         /{ doRefund(0);
         } -> Cancelled;
+
+If a participant cancels at the `NotAssigned` State, the `refundPercentage` is set to 0 because no payment was made. The participant continues to the `Cancelled` State.
 
 **t4**
 
