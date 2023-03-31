@@ -169,6 +169,8 @@ If a manager calls `pay()` while the participant is at the `Paid` State, the par
 
     finish() -> Finished;
 
+When the tour is done, the participant continues to the `Finished` state.
+
 **t15**
 
     cancel() 
@@ -181,20 +183,30 @@ If a participant cancels at the `Started` State, the `refundPercentage` is set t
 
     pay() -> Started;
 
+If a manager calls `pay()` while the participant is at the `Started` State, the participant remains at the `Started` state because they have already paid.
+
 **t17**
 
     start() -> Started;
+
+If a manager calls `start()` while the participant is at the `Started` State, the participant remains at the `Started` state because the tour has already started.
 
 ### Finished
 **t18**
 
     start() -> Finished;
 
+If a manager calls `start()` while the participant is at the `Finished` State, the participant remains at the `Finished` state because the tour has already started and ended.
+
 **t19**
 
     pay() -> Finished;
+
+If a manager calls `pay()` while the participant is at the `Finished` State, the participant remains at the `Finished` state because they have already paid.
 
 ### Cancelled
 **t20**
 
     pay() -> Cancelled;
+
+If a manager calls `pay()` while the participant is at the `Cancelled` State, the participant remains at the `Cancelled` state because either the participant has already paid and have been reimbursed, or the participant never paid.
