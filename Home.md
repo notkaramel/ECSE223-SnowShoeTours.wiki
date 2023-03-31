@@ -66,4 +66,8 @@ Our propose UML State Machine for the SnowShoeTour application is presented belo
 
 ## State Transitions
 
-**t1, NotAssigned -> Assigned**
+**t1: NotAssigned -> Assigned**
+
+`NotAssigned {`
+      `assign(Tour aTour)[isGuideAvailable(aTour)] /{doAssign(aTour);}`
+        `-> Assigned;`
