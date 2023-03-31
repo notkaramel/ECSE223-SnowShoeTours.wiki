@@ -67,7 +67,7 @@ Our propose UML State Machine for the SnowShoeTour application is presented belo
 ## State Transitions
 ### NotAssigned
 
-In the `NotAssigned` State, a participant adds their availability and personal information.
+In the `NotAssigned` State, a participant adds their availability.
 
 **t1**
 
@@ -99,21 +99,25 @@ If a participant cancels at the `NotAssigned` State, the `refundPercentage` is s
         /{ doRefund(0);
         } -> Cancelled;
 
-`TODO: ADD COMMENT`
+`TODO: FIX GUARD`
+If a manager starts the tour assigned to the participant, but the participant has not paid, the `refundPercentage` is set to 0 because no payment was made. The participant continues to the `Cancelled` State.
 
 **t5**
 
     start() -> NotAssigned;
 
-If `start()` is called when the participant is in the `NotAssigned` State, the participant remains at the `NotAssigned` State because no tour has been assigned.
+TODO: FIX
+If a manager attempts to starts the tour for a participant in the `NotAssigned` State, the participant remains at the `NotAssigned` State because no tour has been assigned to start.
 
 **t6**
 
     pay() -> NotAssigned;
 
-If `pay()` is called when the participant is in the `NotAssigned` State, the participant remains at the `NotAssigned` State because no tour has been assigned.
+If a manager attempts to confirm payment for a participant in the `NotAssigned` State, the participant remains at the `NotAssigned` State because no tour has been assigned to pay for.
 
 ### Assigned
+In the `Assigned` State, the participant has been assigned a tour with an associated `startWeek`. Payment is required to continue. 
+
 **t7**
 
     pay()[!hasAuthCode()] 
@@ -126,7 +130,7 @@ If a participant's payment authentication code is not valid or null, the `hasAut
 
     pay()[hasAuthCode()] -> Paid;
 
-`TODO: what is the point of reject payment?`
+`TODO: what is the point of reject above but not here payment?`
 If a participant's payment authentication code is valid, the `hasAuthCode` boolean evaluates to `True`. The participant continues to the `Paid` State.
 
 **t9**
@@ -135,9 +139,11 @@ If a participant's payment authentication code is valid, the `hasAuthCode` boole
         /{ doRefund(0); 
         } -> Cancelled;
 
-If a participant cancels at the `Assigned` State, the `refundPercentage` is set to 0 because no payment was made. The participant continues to the `Cancelled` State.
+If a manager starts the tour assigned to a participant, the `refundPercentage` is set to 0 because no payment was made. The participant continues to the `Cancelled` State.
 
 ### Paid
+In the `Paid` State, the participant's payment authentication code has been validated. The tour will start at the `startWeek`.
+
 **t10**
 
     start()[isTime()] -> Started;
@@ -162,9 +168,11 @@ If a participant cancels at the `Paid` State, the `refundPercentage` is set to 5
 
     pay() -> Paid;
 
-If a manager calls `pay()` while the participant is at the `Paid` State, the participant remains at the `Paid` state because they have already paid.
+If a manager attempts to confirm payment while the participant is at the `Paid` State, the participant remains at the `Paid` state because they have already paid.
 
 ### Started
+In the `Started` State, the participant's tour has started. 
+
 **t14**
 
     finish() -> Finished;
@@ -183,30 +191,33 @@ If a participant cancels at the `Started` State, the `refundPercentage` is set t
 
     pay() -> Started;
 
-If a manager calls `pay()` while the participant is at the `Started` State, the participant remains at the `Started` state because they have already paid.
+If a manager attempts to confirm payment while the participant is at the `Started` State, the participant remains at the `Started` state because they have already paid.
 
 **t17**
 
     start() -> Started;
 
-If a manager calls `start()` while the participant is at the `Started` State, the participant remains at the `Started` state because the tour has already started.
+If a manager attempts to start a tour assigned to a participant while the participant is at the `Started` State, the participant remains at the `Started` state because the tour has already started.
 
 ### Finished
+In the `Finished` State, the participants tour has ended.
 **t18**
 
     start() -> Finished;
 
-If a manager calls `start()` while the participant is at the `Finished` State, the participant remains at the `Finished` state because the tour has already started and ended.
+If a manager attempts to start a tour assigned to a participant while the participant is at the `Finished` State, the participant remains at the `Finished` state because the tour has already started and ended.
 
 **t19**
 
     pay() -> Finished;
 
-If a manager calls `pay()` while the participant is at the `Finished` State, the participant remains at the `Finished` state because they have already paid.
+If a manager attempts to confirm payment while the participant is at the `Finished` state because they have already paid.
 
 ### Cancelled
+In the Cancelled State, the participant tour was cancelled either due to them cancelling it themselves, the participant did not pay in time, or the manager cancelled the participant's tour.
+
 **t20**
 
     pay() -> Cancelled;
 
-If a manager calls `pay()` while the participant is at the `Cancelled` State, the participant remains at the `Cancelled` state because either the participant has already paid and have been reimbursed, or the participant never paid.
+If a manager attempts to confirm payment while the participant is at the `Cancelled` state because either the participant has already paid and have been reimbursed, or the participant never paid.
