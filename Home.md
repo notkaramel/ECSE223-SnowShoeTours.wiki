@@ -73,26 +73,96 @@ Our propose UML State Machine for the SnowShoeTour application is presented belo
         } -> Assigned;
 
 **t2**
+
+    assign(Tour aTour)[!isGuideAvailable(aTour)] 
+        /{rejectAssign();
+        } -> NotAssigned;
+
 **t3**
+
+    cancel() 
+        /{ doRefund(0);
+        } -> Cancelled;
+
 **t4**
+
+    start()[isTime()] 
+        /{ doRefund(0);
+        } -> Cancelled;
+
 **t5**
+
+    start() -> NotAssigned;
+
 **t6**
+
+    pay() -> NotAssigned;
+
 ### Assigned
 **t7**
+
+    pay()[!hasAuthCode()] 
+        /{ rejectPayment();
+        } -> Assigned;
+
 **t8**
+
+    pay()[hasAuthCode()] -> Paid;
+
 **t9**
+
+    start() 
+        /{ doRefund(0); 
+        } -> Cancelled;
+
 ### Paid
 **t10**
+
+    start()[isTime()] -> Started;
+
 **t11**
+
+    start()[!isTime()] -> Paid;
+
 **t12**
+
+    cancel() 
+        /{ doRefund(50);
+        } -> Cancelled;
+
 **t13**
+
+    pay() -> Paid;
+
 ### Started
 **t14**
+
+    finish() -> Finished;
+
 **t15**
+
+    cancel() 
+        /{doRefund(10);}
+        -> Cancelled;
+
 **t16**
+
+    pay() -> Started;
+
 **t17**
+
+    start() -> Started;
+
 ### Finished
 **t18**
+
+    start() -> Finished;
+
 **t19**
+
+    pay() -> Finished;
+
 ### Cancelled
 **t20**
+
+    pay() -> Cancelled;
