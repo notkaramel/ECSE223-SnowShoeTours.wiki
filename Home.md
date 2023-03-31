@@ -142,9 +142,13 @@ If a participant cancels at the `Assigned` State, the `refundPercentage` is set 
 
     start()[isTime()] -> Started;
 
+If the current week is equal to the start week of the tour, the `isTime()` boolean evaluates to `True` because it is time for the tour to begin. The participant continues to the `Started` State. 
+
 **t11**
 
     start()[!isTime()] -> Paid;
+
+If the manager attempts to start the tour when the current week is not the start week of the tour, the `isTime()` boolean evaluates to `False`. The participant remains at the `Paid` State. 
 
 **t12**
 
@@ -157,6 +161,8 @@ If a participant cancels at the `Paid` State, the `refundPercentage` is set to 5
 **t13**
 
     pay() -> Paid;
+
+If a manager calls `pay()` while the participant is at the `Paid` State, the participant remains at the `Paid` state because they have already paid.
 
 ### Started
 **t14**
